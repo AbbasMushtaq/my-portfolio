@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090b;
+  --surface: #111216;
+  --surface-elevated: #17191f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(212, 175, 55, 0.3);
+  --foreground: #f4f4f6;
+  --muted: #a1a1aa;
+  --gold: #d4af37;
+  --gold-soft: #e6c970;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-geist-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(212, 175, 55, 0.28);
+  color: #ffffff;
+}
+
+/* Lightweight entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease-out both;
+}
+
+.animate-delay-100 {
+  animation-delay: 80ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 160ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 240ms;
+}
+
+/* Lightweight radial background without expensive blur filters */
+.hero-glow {
+  background-image: radial-gradient(
+    ellipse 75% 55% at 50% -10%,
+    rgba(212, 175, 55, 0.11),
+    transparent 70%
+  );
+}
+
+/* Subtle CSS-only architectural grid for Hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+}
+
+/* Subtle gold hairline divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 0.45;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-scroll-dot {
+    animation: none;
+  }
+}
