@@ -1,99 +1,109 @@
+"use client";
+
+import { Calendar, MapPin } from "lucide-react";
+import { motion } from "motion/react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { SpotlightCard } from "./SpotlightCard";
 
 export function Experience() {
   return (
     <section
       id="experience"
-      className="border-b border-white/[0.06] py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionHeading
-          eyebrow="Experience"
-          title="Internships"
-          description="Practical web and frontend development experience gained through internships."
-        />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Experience"
+            title="Internships"
+            description="Practical web and frontend development experience gained through internships."
+          />
+        </Reveal>
 
-        {/* Professional Experience Timeline */}
-        <ol className="relative space-y-8 border-l border-[#d4af37]/30 pl-6 sm:pl-8">
-          {PORTFOLIO_DATA.experiences.map((item) => (
-            <li key={`${item.company}-${item.duration}`} className="group relative">
-              {/* Timeline Node */}
-              <span
-                aria-hidden="true"
-                className="absolute -left-[29px] top-7 h-3 w-3 rounded-full border-2 border-[#d4af37] bg-[#09090b] transition-colors duration-200 group-hover:bg-[#d4af37] sm:-left-[37px]"
-              />
+        {/* Animated Professional Experience Timeline */}
+        <div className="relative pl-5 sm:pl-8">
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-7 bottom-7 left-0 w-px origin-top bg-[var(--border-accent)]"
+          />
 
-              <article className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111216] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d4af37]/45 sm:p-8">
-                <div
-                  aria-hidden="true"
-                  className="gold-hairline absolute inset-x-0 top-0 h-px opacity-60 transition-opacity duration-200 group-hover:opacity-100"
-                />
+          <ol className="space-y-8">
+            {PORTFOLIO_DATA.experiences.map((item, index) => (
+              <li
+                key={`${item.company}-${item.duration}`}
+                className="group relative"
+              >
+                <Reveal delay={index * 110}>
+                  {/* Animated Timeline Node */}
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 320,
+                      damping: 20,
+                      delay: 0.15 + index * 0.12,
+                    }}
+                    className="absolute -left-[25px] top-7 h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg-primary)] transition-colors duration-200 group-hover:bg-[var(--accent)] sm:-left-[37px]"
+                  />
 
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                  <div>
-                    <span className="inline-block rounded-md border border-[#d4af37]/30 bg-[#d4af37]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#e6c970]">
-                      {item.type}
-                    </span>
-                    <h3 className="mt-3 text-xl font-semibold tracking-tight text-[#f4f4f6]">
-                      {item.role}
-                    </h3>
-                    <p className="mt-1 text-base font-medium text-[#d4af37]">
-                      {item.company}
+                  <SpotlightCard className="p-5 sm:p-8">
+                    <article>
+                    <div
+                      aria-hidden="true"
+                      className="accent-hairline absolute inset-x-0 top-0 h-px opacity-60 transition-opacity duration-200 group-hover:opacity-100"
+                    />
+
+                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                      <div>
+                        <span className="inline-block rounded-md border border-[var(--border-accent)] bg-[var(--accent-muted)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent-soft)]">
+                          {item.type}
+                        </span>
+                        <h3 className="mt-3 text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+                          {item.role}
+                        </h3>
+                        <p className="mt-1 text-base font-medium text-[var(--accent)]">
+                          {item.company}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col gap-1.5 text-xs text-[var(--text-muted)] sm:items-end sm:text-right">
+                        <span className="inline-flex items-center gap-1.5 font-mono font-medium text-[var(--accent-soft)]">
+                          <Calendar
+                            className="h-3.5 w-3.5 text-[var(--accent)]"
+                            aria-hidden="true"
+                          />
+                          <span>{item.duration}</span>
+                        </span>
+
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin
+                            className="h-3.5 w-3.5 text-[var(--accent)] opacity-85"
+                            aria-hidden="true"
+                          />
+                          <span>{item.location}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-5 border-t border-[var(--border-subtle)] pt-5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                      {item.description}
                     </p>
-                  </div>
-
-                  <div className="flex flex-col gap-1.5 text-xs text-[#a1a1aa] sm:items-end sm:text-right">
-                    <span className="inline-flex items-center gap-1.5 font-mono font-medium text-[#e6c970]">
-                      <svg
-                        className="h-3.5 w-3.5 text-[#d4af37]"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"
-                        />
-                      </svg>
-                      <span>{item.duration}</span>
-                    </span>
-
-                    <span className="inline-flex items-center gap-1.5">
-                      <svg
-                        className="h-3.5 w-3.5 text-[#d4af37]/80"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-                        />
-                      </svg>
-                      <span>{item.location}</span>
-                    </span>
-                  </div>
-                </div>
-
-                <p className="mt-5 border-t border-white/[0.08] pt-5 text-sm leading-relaxed text-[#d4d4d8] sm:text-base">
-                  {item.description}
-                </p>
-              </article>
-            </li>
-          ))}
-        </ol>
+                    </article>
+                  </SpotlightCard>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
