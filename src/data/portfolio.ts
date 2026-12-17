@@ -27,6 +27,7 @@ export interface EducationItem {
   credential: string;
   duration: string;
   location?: string;
+  coursework?: string;
 }
 
 export interface ProjectItem {
@@ -50,9 +51,10 @@ export const PORTFOLIO_DATA = {
 
   // Assets & Contact
   profileImage: "/profile.jpeg",
-  cvPath: "/Abbas-Mushtaq-CV.pdf",
-  cvFileName: "Abbas-Mushtaq-CV.pdf",
+  cvPath: "/Abbas_Mushtaq_CV.pdf",
+  cvFileName: "Abbas_Mushtaq_CV.pdf",
   email: "abbasmkmushtaq6@gmail.com",
+  phone: "+92 311 5286677",
   location: "Haripur, Pakistan",
 
   // Optional Social Links (add { label: "GitHub", href: "https://..." } anytime)
@@ -90,11 +92,14 @@ export const PORTFOLIO_DATA = {
       credential: "Bachelor of Software Engineering",
       duration: "October 2022 – June 2026",
       location: "Haripur, KPK, Pakistan",
+      coursework:
+        "Data Structures & Algorithms, OOP, Web Development, Software Project Management",
     },
     {
       institution: "Bright Vision Model School and College",
       credential: "FSc Pre-Engineering",
       duration: "June 2020 – June 2022",
+      location: "Haripur, Pakistan",
     },
   ] satisfies EducationItem[],
 
@@ -169,6 +174,7 @@ export const PORTFOLIO_DATA = {
         "Vercel",
         "Git",
         "GitHub",
+        "VS Code",
         "S3-Compatible Object Storage",
       ],
     },
@@ -222,6 +228,16 @@ export const PORTFOLIO_DATA = {
       ],
       image: "/projects/documind.png",
       liveUrl: "https://documind-ochre-rho.vercel.app",
+    },
+    {
+      title: "Sehat AI – Final Year Project",
+      description:
+        "AI-based healthcare Final Year Project at PAF-IAST (2025 – 2026). Contributed as Team Member for Mobile App Development from planning to final report and presentation.",
+      features: [
+        "Built the React Native mobile application with a partner",
+        "Collaborated across project planning, implementation, final report, and presentation",
+      ],
+      techStack: ["React Native", "Mobile App"],
     },
   ] as ProjectItem[],
 

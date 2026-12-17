@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Download, Mail, MapPin, Send } from "lucide-react";
+import { Check, Copy, Download, Mail, MapPin, Phone, Send } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { FormEvent, useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -103,6 +103,24 @@ export function Contact() {
                         className="break-all text-base font-medium text-[var(--text-primary)] transition-colors duration-200 hover:text-[var(--accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                       >
                         {PORTFOLIO_DATA.email}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+                      Phone
+                    </dt>
+                    <dd className="mt-1">
+                      <a
+                        href={`tel:${PORTFOLIO_DATA.phone.replace(/\s+/g, "")}`}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                      >
+                        <Phone
+                          className="h-4 w-4 text-[var(--accent)]"
+                          aria-hidden="true"
+                        />
+                        <span>{PORTFOLIO_DATA.phone}</span>
                       </a>
                     </dd>
                   </div>

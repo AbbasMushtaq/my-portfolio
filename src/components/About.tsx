@@ -139,6 +139,14 @@ export function About() {
                             <span>{item.location}</span>
                           </p>
                         ) : null}
+                        {item.coursework ? (
+                          <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                            <span className="font-medium text-[var(--text-secondary)]">
+                              Coursework:
+                            </span>{" "}
+                            {item.coursework}
+                          </p>
+                        ) : null}
                       </div>
                     </li>
                   ))}
